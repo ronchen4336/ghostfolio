@@ -11,12 +11,16 @@ export class AccessService {
   public async access(
     accessWhereInput: Prisma.AccessWhereInput
   ): Promise<AccessWithGranteeUser | null> {
-    return this.prismaService.access.findFirst({
-      include: {
-        granteeUser: true
-      },
-      where: accessWhereInput
-    });
+    try {
+      return this.prismaService.access.findFirst({
+        include: {
+          granteeUser: true
+        },
+        where: accessWhereInput
+      });
+    } catch {
+      return null;
+    }
   }
 
   public async accesses(params: {
