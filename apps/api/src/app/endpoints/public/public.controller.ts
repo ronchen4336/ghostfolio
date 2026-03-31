@@ -42,7 +42,15 @@ export class PublicController {
   public async getPublicPortfolio(
     @Param('accessId') accessId: string
   ): Promise<PublicPortfolioResponse> {
-    const access = await this.accessService.access({ id: accessId });
+    let access;
+    try {
+      access = await this.accessService.access({ id: accessId });
+    } catch (error) {
+      throw new HttpException(
+        getReasonPhrase(StatusCodes.NOT_FOUND),
+        StatusCodes.NOT_FOUND
+      );
+    }
 
     if (!access) {
       throw new HttpException(
