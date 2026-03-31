@@ -195,6 +195,10 @@ export function hasReadRestrictedAccessPermission({
     return false;
   }
 
+  if (!user) {
+    return true;
+  }
+
   const access = user?.accessesGet?.find(({ id }) => {
     return id === impersonationId;
   });
